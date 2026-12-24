@@ -1,0 +1,12 @@
+# Local checkout: send everything to public/ and keep the private folders unreachable.
+Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(app|bin|database|tests|docs|writable|dist)(/|$) - [F,L]
+  RewriteRule ^\.env - [F,L]
+  RewriteCond %{REQUEST_URI} !/public/
+  RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>

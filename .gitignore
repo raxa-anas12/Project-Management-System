@@ -1,0 +1,13 @@
+.env
+/writable/logs/*
+/writable/sessions/*
+/writable/uploads/*
+!/writable/**/.gitkeep
+/writable/*.sqlite
+/dist/
+/writable/dev-login.txt
+/writable/keys/*
+/mobile/node_modules/
+/mobile/google-services.json
+/PROJECT-NOTES.md
+/.claude/
